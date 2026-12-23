@@ -1,0 +1,321 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #100b25;
+    color: white;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* MAGICAL NIGHT SKY */
+.sky-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at bottom, #33205e 0%, #17102e 45%, #070817 100%);
+}
+
+.sky-content {
+    position: relative;
+    z-index: 5;
+    padding: 20px;
+}
+
+.moon {
+    position: absolute;
+    top: 8%;
+    right: 13%;
+    font-size: 65px;
+    filter: drop-shadow(0 0 25px #fff3a0);
+    animation: moonGlow 3s infinite alternate;
+}
+
+@keyframes moonGlow {
+    from { filter: drop-shadow(0 0 10px #fff3a0); }
+    to { filter: drop-shadow(0 0 35px #fff3a0); }
+}
+
+.sky-title {
+    font-size: clamp(38px, 7vw, 85px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: #fff;
+    text-shadow:
+        0 0 10px #ff8de1,
+        0 0 25px #ff4dc4,
+        0 0 50px #ff00aa;
+    animation: titleGlow 2s infinite alternate;
+}
+
+@keyframes titleGlow {
+    from { transform: scale(1); }
+    to { transform: scale(1.04); }
+}
+
+.sky-date {
+    margin-top: 18px;
+    font-size: 19px;
+    letter-spacing: 7px;
+    color: #ffe0fa;
+}
+
+.sky-subtitle {
+    margin-top: 18px;
+    font-size: 17px;
+    color: #e8d8ff;
+}
+
+#fireworksCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 10px white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.6); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+.cloud {
+    position: absolute;
+    bottom: -30px;
+    font-size: 75px;
+    opacity: .25;
+    animation: cloudMove 18s linear infinite;
+}
+
+.cloud-one { left: -10%; }
+.cloud-two {
+    right: -10%;
+    bottom: 20px;
+    animation-delay: -8s;
+}
+
+@keyframes cloudMove {
+    from { transform: translateX(-30px); }
+    to { transform: translateX(100vw); }
+}
+
+#fireworksBtn {
+    margin-top: 35px;
+    padding: 16px 30px;
+    border: 2px solid white;
+    border-radius: 40px;
+    background: linear-gradient(45deg, #ff4db8, #a855f7);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: 0 0 25px #ff4db8;
+    transition: .3s;
+}
+
+#fireworksBtn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px #ff4db8;
+}
+
+/* OLD BIRTHDAY WEBSITE */
+#welcome-screen,
+#surprise-screen,
+#cake-screen,
+#gift-screen,
+#final-screen {
+    min-height: 100vh;
+    width: 100%;
+    padding: 35px 20px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+    background: linear-gradient(135deg, #240b36, #702963, #31104b);
+}
+
+.container,
+.content-box,
+.birthday-card {
+    width: min(95%, 650px);
+    padding: 35px 25px;
+    border-radius: 25px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.3);
+    box-shadow: 0 10px 40px rgba(0,0,0,.3);
+    backdrop-filter: blur(12px);
+}
+
+h1, h2 {
+    margin-bottom: 20px;
+}
+
+p {
+    line-height: 1.7;
+}
+
+button,
+.next-btn {
+    margin: 15px 5px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff65bd, #b66cff);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 5px 20px #0003;
+    transition: .3s;
+}
+
+button:hover,
+.next-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 0 20px #ff8bd5;
+}
+
+/* FLOATING HEARTS */
+#hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    animation: heartFloat 7s linear forwards;
+    opacity: .8;
+}
+
+@keyframes heartFloat {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MAGIC PARTICLES */
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9;
+}
+
+.particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #ffe5fa;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #ff8bd5;
+    animation: particleMove 5s linear infinite;
+}
+
+@keyframes particleMove {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-20vh); opacity: 0; }
+}
+
+/* CAKE */
+.cake {
+    font-size: 100px;
+    animation: cakeBounce 2s infinite;
+}
+
+@keyframes cakeBounce {
+    50% { transform: translateY(-12px); }
+}
+
+/* GIFT */
+.gift {
+    font-size: 100px;
+    cursor: pointer;
+    animation: giftShake 1.5s infinite;
+}
+
+@keyframes giftShake {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-8deg); }
+    75% { transform: rotate(8deg); }
+}
+
+/* MUSIC BUTTON */
+#musicBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1200;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    padding: 0;
+    font-size: 22px;
+    background: #ff4db8;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+    .sky-title {
+        letter-spacing: 1px;
+    }
+
+    .moon {
+        font-size: 45px;
+        right: 8%;
+    }
+
+    .sky-date {
+        font-size: 14px;
+        letter-spacing: 4px;
+    }
+
+    .container,
+    .content-box,
+    .birthday-card {
+        padding: 25px 18px;
+    }
+}
